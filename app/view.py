@@ -9,16 +9,19 @@ def homepage():
     usuario='Arthur'
     idade= 33
     form = LoginForm()
+    login_error = None
 
     if form.validate_on_submit():
         user = form.login()
-        login_user(user, remember=True)
+        if user is not None and login_user(user, remember=True):
+            return redirect(url_for('homepage'))
+        login_error = 'E-mail ou senha inválidos.'
 
     context={
         'usuario':usuario,
         'idade':idade
     }
-    return render_template('index.html',context=context, form=form)
+    return render_template('index.html', context=context, form=form, login_error=login_error)
 
 @app.route('/cadastro/', methods=['GET', 'POST'])
 def cadastro():
