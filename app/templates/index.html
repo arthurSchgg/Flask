@@ -17,6 +17,10 @@
             <h3>Faça o seu Login</h3>
             {{form.csrf_token}}
 
+            {% if login_error %}
+            <p class="alert alert-danger" role="alert">{{ login_error }}</p>
+            {% endif %}
+
             {{form.email.label()}}
             {{form.email(class="form-control")}}
         
