@@ -40,17 +40,14 @@ class LoginForm(FlaskForm):
     btnSubmit = SubmitField('Login')
 
     def login(self):
-        
         user = User.query.filter_by(email=self.email.data).first()
-        
-        if user:
-            if bcrypt.check_password_hash(user.senha, self.senha.data.encode('utf-8')):
-                
-                return user
-            else:
-                raise Exception('Senha incorreta.')
-        else: 
-            raise Exception('Usuário não encontrado.')
+        if user is None or not user.senha:
+            return None
+        try:
+            valid_password = bcrypt.check_password_hash(user.senha, self.senha.data)
+        except (ValueError, TypeError):
+            return None
+        return user if valid_password else None
 
 class contatoForm(FlaskForm):
     nome= StringField('Nome',validators=[DataRequired()])
